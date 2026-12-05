@@ -30,6 +30,14 @@ export type FeaturePage = {
   // used where a page has a specific, higher-intent page to send traffic
   // to instead of (or alongside) the demo CTA. Omitted on pages that don't need it.
   heroSecondaryCta?: { label: string; href: string };
+  // Optional topic-cluster hub, rendered right under the capabilities. Makes the
+  // feature page the pillar of a cluster: it links to every calculator, guide and
+  // comparison in the cluster, and those pages link back here.
+  cluster?: {
+    title: string;
+    intro: string;
+    groups: { heading: string; links: { href: string; label: string; desc: string }[] }[];
+  };
   // Optional dedicated section rendered right after "Built for..." — used
   // where a page needs to target a specific audience (e.g. small business)
   // without disturbing the shared copy above it. Omitted on pages that
@@ -347,6 +355,59 @@ export const FEATURE_PAGES: FeaturePage[] = [
       closingText: "Building a team from scratch instead? See how Meagle 360 works for",
       closingLinkLabel: "startups",
       closingLinkHref: "/solutions/hrms-for-startups",
+    },
+    cluster: {
+      title: "Payroll toolkit: calculators, guides and compliance",
+      intro:
+        "Everything on payroll in India in one place: free calculators for the numbers, step-by-step guides for the process, and checklists for compliance.",
+      groups: [
+        {
+          heading: "Free calculators",
+          links: [
+            { href: "/tools/pf-calculator", label: "PF calculator", desc: "Employee and employer PF with the ₹25,000 wage ceiling" },
+            { href: "/tools/ctc-to-in-hand-calculator", label: "CTC to in-hand salary calculator", desc: "See take-home pay after PF, tax and other deductions" },
+            { href: "/tools/gratuity-calculator", label: "Gratuity calculator", desc: "Gratuity under the new labour codes" },
+            { href: "/tools/payslip-generator", label: "Payslip generator", desc: "Create a salary slip in minutes" },
+          ],
+        },
+        {
+          heading: "Run payroll step by step",
+          links: [
+            { href: "/blog/how-to-run-payroll-india", label: "How to run payroll in India", desc: "The full process for any team size" },
+            { href: "/blog/salary-structure-for-small-companies", label: "Salary structure for small companies", desc: "Design one, with a worked ₹6 lakh CTC example" },
+            { href: "/blog/salary-slip-format", label: "Salary slip format", desc: "What every payslip component means" },
+            { href: "/blog/payroll-errors-signs-how-to-check", label: "7 signs your payroll has errors", desc: "A quick audit of your own numbers" },
+            { href: "/blog/full-and-final-settlement-india", label: "Full and final settlement", desc: "Process and checklist for exits" },
+          ],
+        },
+        {
+          heading: "PF, tax and salary basics",
+          links: [
+            { href: "/blog/pf-calculation-india", label: "PF calculation in India", desc: "How the contribution and ceiling work" },
+            { href: "/blog/what-is-pf-in-salary", label: "What is PF in salary?", desc: "Meaning, deduction and EPF vs EPS" },
+            { href: "/blog/income-tax-on-salary-new-vs-old-regime", label: "Income tax on salary", desc: "New vs old regime, with examples" },
+            { href: "/blog/ctc-vs-in-hand-salary", label: "CTC vs in-hand salary", desc: "Why take-home is lower than CTC" },
+            { href: "/blog/gross-salary-vs-net-salary", label: "Gross vs net salary", desc: "The difference, with an example" },
+          ],
+        },
+        {
+          heading: "Choosing payroll software",
+          links: [
+            { href: "/blog/payroll-software-small-business-india", label: "Payroll software for small business", desc: "Features, cost and how to choose" },
+            { href: "/blog/payroll-software-pricing-in-india", label: "Payroll software pricing in India", desc: "What you will actually pay" },
+            { href: "/pricing", label: "Meagle 360 pricing", desc: "Flat ₹149 per user per month" },
+            { href: "/blog/hrms-vs-excel", label: "HRMS vs Excel", desc: "When to move payroll off a spreadsheet" },
+          ],
+        },
+        {
+          heading: "Compliance",
+          links: [
+            { href: "/blog/hr-compliance-checklist-india", label: "HR compliance checklist", desc: "Month-by-month due dates" },
+            { href: "/blog/labour-codes-hr-checklist-small-business", label: "Labour codes checklist", desc: "Action list for small businesses" },
+            { href: "/blog/labour-codes-2026-compliance-guide", label: "Labour codes 2026 guide", desc: "What the new codes change for employers" },
+          ],
+        },
+      ],
     },
   },
   {

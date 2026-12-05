@@ -39,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/tools/payslip-generator`, priority: 0.8, changeFrequency: "monthly" },
     { url: `${BASE}/tools/ctc-to-in-hand-calculator`, priority: 0.8, changeFrequency: "monthly" },
     { url: `${BASE}/tools/gratuity-calculator`, lastModified: new Date("2026-11-29"), priority: 0.8, changeFrequency: "monthly" },
+    { url: `${BASE}/tools/pf-calculator`, lastModified: new Date("2026-12-03"), priority: 0.8, changeFrequency: "monthly" },
     { url: `${BASE}/tools/quotation-maker`, priority: 0.8, changeFrequency: "monthly" },
     { url: `${BASE}/templates`, priority: 0.8, changeFrequency: "weekly" },
     { url: `${BASE}/industries`, lastModified: INDUSTRIES_ADDED, priority: 0.8, changeFrequency: "monthly" },

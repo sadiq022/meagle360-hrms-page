@@ -189,7 +189,33 @@ export default async function FeaturePage({
         </div>
       </section>
 
-      <section className="section section-alt" style={{ padding: "48px 0" }}>
+      {feature.cluster && (
+        <section className="section section-alt" style={{ padding: "48px 0" }}>
+          <div className="container" style={{ maxWidth: 1000 }}>
+            <h2 style={{ textAlign: "center", marginBottom: 12 }}>{feature.cluster.title}</h2>
+            <p style={{ textAlign: "center", color: "var(--text-2)", marginBottom: 40, fontSize: 18 }}>
+              {feature.cluster.intro}
+            </p>
+            <div className="feature-capability-grid">
+              {feature.cluster.groups.map((group) => (
+                <div className="feature-capability-card" key={group.heading}>
+                  <h3>{group.heading}</h3>
+                  <ul className="feature-cluster-links">
+                    {group.links.map((l) => (
+                      <li key={l.href}>
+                        <a href={l.href}>{l.label}</a>
+                        <span>{l.desc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className={feature.cluster ? "section" : "section section-alt"} style={{ padding: "48px 0" }}>
         <div className="container" style={{ maxWidth: 760 }}>
           <h2 style={{ textAlign: "center", marginBottom: 24 }}>{feature.builtForTitle}</h2>
           {feature.builtForParagraphs.map((p) => (

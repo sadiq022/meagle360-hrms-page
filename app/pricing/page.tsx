@@ -116,9 +116,10 @@ export default function PricingPage() {
           <h2 style={{ textAlign: "center", marginBottom: 12 }}>How this compares</h2>
           <p style={{ textAlign: "center", fontSize: 18, color: "var(--text-2)", marginBottom: 32, maxWidth: 800, margin: "0 auto 32px auto" }}>
             Keka and greytHR both price on a base fee plus employees model rather
-            than a flat per user rate, the &quot;starting price&quot; below is
-            each vendor&apos;s cheapest published plan, converted to an
-            effective per user rate at that plan&apos;s included headcount.
+            than a flat per user rate. greytHR publishes its prices on its own
+            site; Keka does not, so the Keka row shows figures reported by
+            third-party sources. Last checked 29 November 2026, so confirm
+            current prices with each vendor.
           </p>
           <div className="pricing-compare-scroll">
             <table className="pricing-compare-table">
@@ -139,19 +140,29 @@ export default function PricingPage() {
                 </tr>
                 <tr>
                   <td data-label="Vendor">Keka</td>
-                  <td data-label="Starting price">₹9,999/mo base (≈₹100/user/mo at 100 seats)</td>
-                  <td data-label="Minimum seats">Base fee bundles up to 100 employees</td>
-                  <td data-label="Setup fee">≈₹20,000 (2× monthly fee)</td>
+                  <td data-label="Starting price">Not published. Reported: ≈₹9,999/mo base (≈₹100/user/mo at 100 seats)</td>
+                  <td data-label="Minimum seats">Reported: base fee bundles up to 100 employees</td>
+                  <td data-label="Setup fee">A setup fee applies per Keka&apos;s FAQ; amount not published</td>
                 </tr>
                 <tr>
                   <td data-label="Vendor">greytHR</td>
                   <td data-label="Starting price">₹2,495/mo base (≈₹50/user/mo at 50 seats)</td>
                   <td data-label="Minimum seats">Base fee bundles up to 50 employees</td>
-                  <td data-label="Setup fee">₹0 (none published)</td>
+                  <td data-label="Setup fee">None published</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p style={{ textAlign: "center", fontSize: 15, color: "var(--text-2)", marginTop: 20 }}>
+            Full breakdowns:{" "}
+            <a href="/blog/greythr-pricing-india-2026">greytHR pricing</a>
+            {" · "}
+            <a href="/blog/keka-pricing-india-2026">Keka pricing</a>
+            {" · "}
+            <a href="/blog/zoho-people-pricing-india">Zoho People pricing</a>
+            {" · "}
+            <a href="/blog/darwinbox-pricing-india">Darwinbox pricing</a>
+          </p>
         </div>
       </section>
 

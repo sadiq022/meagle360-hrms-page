@@ -36,13 +36,13 @@ function teamPhoto(slug: string): string | null {
   return null;
 }
 
-const TITLE = "About Meagle 360 — Built by Nexa Solutions, Noida";
+const TITLE = "About Meagle 360 — Built by Nexa Solutions in Aligarh";
 const DESCRIPTION =
   "Meagle 360 is built by Nexa Solutions for companies that outgrew spreadsheets. Meet the team and learn how to reach us.";
 const SITE_URL = "https://www.meagle360.com";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: {
     canonical: "/about",
