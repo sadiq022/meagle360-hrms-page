@@ -366,6 +366,9 @@ export const FEATURE_PAGES: FeaturePage[] = [
           links: [
             { href: "/tools/pf-calculator", label: "PF calculator", desc: "Employee and employer PF with the ₹25,000 wage ceiling" },
             { href: "/tools/ctc-to-in-hand-calculator", label: "CTC to in-hand salary calculator", desc: "See take-home pay after PF, tax and other deductions" },
+            { href: "/tools/esi-calculator", label: "ESI calculator", desc: "Employee 0.75% and employer 3.25% contribution" },
+            { href: "/tools/bonus-calculator", label: "Bonus calculator", desc: "Statutory bonus, 8.33% to 20%" },
+            { href: "/tools/overtime-calculator", label: "Overtime calculator", desc: "Overtime pay at twice the normal rate" },
             { href: "/tools/gratuity-calculator", label: "Gratuity calculator", desc: "Gratuity under the new labour codes" },
             { href: "/tools/payslip-generator", label: "Payslip generator", desc: "Create a salary slip in minutes" },
           ],

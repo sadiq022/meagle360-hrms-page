@@ -18,6 +18,9 @@ const TOOL_LINKS = [
   { href: "/tools/ctc-to-in-hand-calculator", label: "CTC to In-Hand Calculator" },
   { href: "/tools/gratuity-calculator", label: "Gratuity Calculator" },
   { href: "/tools/pf-calculator", label: "PF Calculator" },
+  { href: "/tools/esi-calculator", label: "ESI Calculator" },
+  { href: "/tools/bonus-calculator", label: "Bonus Calculator" },
+  { href: "/tools/overtime-calculator", label: "Overtime Calculator" },
   { href: "/tools/quotation-maker", label: "Quotation Maker" },
 ];
 

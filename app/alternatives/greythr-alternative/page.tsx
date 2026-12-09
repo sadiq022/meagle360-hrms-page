@@ -1,241 +1,112 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { SiteChrome } from "../../components/SiteChrome";
-import { FaqAccordion } from "../../components/FaqAccordion";
+import { AlternativeView } from "../../components/AlternativeView";
 
-const TITLE = "Best greytHR Alternative in India (2026)";
+const TITLE = "greytHR Alternatives in India (2026): Compare Price & Fit";
 const DESCRIPTION =
-  "Comparing greytHR alternatives? See how Meagle 360 compares on price, modules and onboarding. Flat ₹149/user/month, no minimum seats, live in 5 days.";
-const SITE_URL = "https://www.meagle360.com";
+  "Compare greytHR alternatives in India: published plan prices, add-ons, cost by team size, and when Meagle 360's flat ₹149 per user is cheaper. Checked Nov 2026.";
+const PATH = "/alternatives/greythr-alternative";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: {
-    canonical: "/alternatives/greythr-alternative",
-  },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "/alternatives/greythr-alternative",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
+  alternates: { canonical: PATH },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: PATH, type: "website" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
+
+// greytHR prices are published on greytHR's own pricing page (checked 29 Nov 2026):
+// Essential Rs 2,495 and Growth Rs 4,495 a month, each covering up to 50 employees, then
+// Rs 45 / Rs 85 for every extra employee. Costs below are before GST and add-ons.
+const MEAGLE = 149;
+const rupee = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+const essential = (n: number) => 2495 + Math.max(n - 50, 0) * 45;
+const growth = (n: number) => 4495 + Math.max(n - 50, 0) * 85;
+const SIZES = [10, 16, 17, 50, 100, 200];
 
 const FAQS = [
   {
-    q: "Is Meagle 360 really cheaper than greytHR?",
-    a: "It depends on your headcount. greytHR's free tier covers up to 25 employees with restricted features, which is genuinely the cheapest option for very small teams. Once you need the paid plan, greytHR's base fee starts around ₹2,495/month for 50 users (≈₹50/user/month at full headcount). Meagle 360 is a flat ₹149/user/month with no base fee — more expensive per user at greytHR's bundled headcount, but with no 50-employee minimum and every module included from day one rather than gated by tier.",
+    q: "Is Meagle 360 cheaper than greytHR?",
+    a: "It depends on headcount and modules. greytHR Essential is ₹2,495 a month for up to 50 employees, so Meagle 360 costs less up to 16 employees (16 × ₹149 = ₹2,384). From 17 employees, greytHR Essential costs less if payroll, leave and self-service are all you need. As you add modules the gap closes: 50 employees on greytHR Growth with performance and expense add-ons is about ₹7,995 to ₹8,495 a month, against ₹7,450 on Meagle 360.",
   },
   {
-    q: "Does Meagle 360 have all the same features as greytHR?",
-    a: "greytHR has a strong, long-established payroll compliance engine with deep EPFO/ESIC integration built over many years — that's its core strength. Meagle 360 covers the same statutory compliance basics (PF, ESI, professional tax, TDS) plus attendance, leave, shift management, expense management and self-service in one flat-priced plan, with a more modern interface and stronger shift/roster management than greytHR currently offers.",
+    q: "Does greytHR have a free plan?",
+    a: "greytHR's main pricing page does not list a free plan. It offers a 7-day free trial. Some third-party listings mention a free Starter plan for very small teams, usually quoted as up to 25 employees, but sources disagree, so ask greytHR directly if you are counting on it.",
   },
   {
-    q: "How long does switching from greytHR take?",
-    a: "Most teams are fully onboarded onto Meagle 360, including migrating existing employee and payroll data, within 3 to 5 business days.",
+    q: "What do greytHR's add-ons cost?",
+    a: "On greytHR's pricing page, expense management is ₹35 per user a month, timesheets ₹35 on Growth, performance management ₹35 to ₹45 per user on Growth, GPS live tracking ₹140 per user, and Recruit ₹2,500 per recruiter. Premium includes performance and timesheets and is priced on request.",
   },
   {
-    q: "Is there a free trial?",
-    a: "Yes, you can start a 14-day free trial with full access to every module, no credit card required.",
+    q: "Does Meagle 360 have the same modules as greytHR?",
+    a: "Meagle 360 includes attendance, leave, payroll with PF, ESI and TDS, shifts, expenses and employee self-service in one price. greytHR includes payroll, leave and self-service in every plan and sells others as add-ons. Compare the exact modules you need on each vendor's site.",
   },
-];
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQS.map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.a,
-    },
-  })),
-};
-
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-    { "@type": "ListItem", position: 2, name: "greytHR Alternative", item: `${SITE_URL}/alternatives/greythr-alternative` },
-  ],
-};
-
-const COMPARISON_ROWS = [
-  { capability: "Starting price", meagle: "₹149/user/month, flat", greythr: "Free ≤25 employees; ₹2,495/month base (paid)" },
-  { capability: "Minimum seats (paid plan)", meagle: "None", greythr: "50-employee billing floor" },
-  { capability: "Setup / implementation fee", meagle: "₹0", greythr: "₹0 (none published)" },
-  { capability: "Shift & roster management", meagle: "Included", greythr: "Limited" },
-  { capability: "EPFO / ESIC compliance", meagle: "Included", greythr: "Included — long-established strength" },
-  { capability: "Mobile attendance", meagle: "Included", greythr: "Included" },
+  {
+    q: "How long does switching to Meagle 360 take?",
+    a: "Most teams are onboarded, including their existing employee and payroll data, within 3 to 5 business days.",
+  },
+  {
+    q: "Does Meagle 360 have a mobile app?",
+    a: "No. Meagle 360 does not have a native mobile app. It runs in the browser on your phone, with nothing to install. If a native app is a must-have, check each vendor's current app before you choose.",
+  },
 ];
 
 export default function GreytHRAlternativePage() {
   return (
-    <SiteChrome>
-      <section
-        className="blog-post-banner"
-        style={{ display: "flex", alignItems: "center", minHeight: "260px" }}
-      >
-        <div className="container" style={{ textAlign: "center", maxWidth: 780, margin: "0 auto" }}>
-          <h1 className="blog-post-title" style={{ margin: "0 0 16px" }}>
-            Looking for a greytHR Alternative? Here Is What to Consider.
-          </h1>
-          <p style={{ fontSize: 18, color: "rgba(255,255,255,0.85)", margin: "0 0 28px" }}>
-            An honest, side-by-side look at price, modules and onboarding — so you can
-            decide with real numbers instead of a sales call.
-          </p>
-          <a href="/demo" className="btn btn-white">
-            Book a 15-min demo
-          </a>
-        </div>
-      </section>
-
-      <section className="section" style={{ padding: "48px 0" }}>
-        <div className="container" style={{ maxWidth: 760 }}>
-          <h2 style={{ textAlign: "center", marginBottom: 12 }}>Why teams look for greytHR alternatives</h2>
-          <p style={{ textAlign: "center", color: "var(--text-2)", marginBottom: 32, fontSize: 18 }}>
-            greytHR is one of the oldest names in Indian payroll compliance, and its strengths are
-            real — but a few things routinely come up when teams look elsewhere:
-          </p>
-          <ul className="check-list" style={{ maxWidth: 640, margin: "0 auto" }}>
-            <li>
-              <div className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M20 6L9 17l-5-5" /></svg></div>
-              The free plan is capped at 25 employees with restricted features — teams that outgrow
-              it move to a paid plan with a 50-employee billing minimum.
-            </li>
-            <li>
-              <div className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M20 6L9 17l-5-5" /></svg></div>
-              The interface is considered dated by some users compared to newer HRMS platforms.
-            </li>
-            <li>
-              <div className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M20 6L9 17l-5-5" /></svg></div>
-              Shift and roster management is more limited than dedicated modules on newer platforms.
-            </li>
-          </ul>
-          <p style={{ textAlign: "center", color: "var(--text-2)", marginTop: 24, fontSize: 16 }}>
-            To be fair to greytHR: it has long-established, deep EPFO/ESIC integration and a
-            genuinely generous free tier for very small teams — real strengths that shouldn&apos;t
-            be dismissed.
-          </p>
-        </div>
-      </section>
-
-      <section className="section section-alt" style={{ padding: "48px 0" }}>
-        <div className="container" style={{ maxWidth: 900 }}>
-          <div style={{ maxWidth: 800, margin: "0 auto 32px" }}>
-            <Image
-              src="/greythr-pricing.webp"
-              alt="Meagle 360 vs greytHR pricing and feature comparison table — starting price, minimum seats, setup fee, shift and roster management, EPFO/ESIC compliance and mobile attendance"
-              width={1672}
-              height={941}
-              sizes="(max-width: 900px) 90vw, 800px"
-              style={{ display: "block", width: "100%", height: "auto" }}
-            />
-          </div>
-          <h2 style={{ textAlign: "center", marginBottom: 12 }}>Meagle 360 vs greytHR — side by side</h2>
-          <p style={{ textAlign: "center", color: "var(--text-2)", marginBottom: 32, fontSize: 18 }}>
-            greytHR prices on a base-fee-plus-headcount model for its paid plan — figures below
-            reflect greytHR&apos;s published pricing as of August 2026.
-          </p>
-          <div className="pricing-compare-scroll">
-            <table className="pricing-compare-table">
-              <thead>
-                <tr>
-                  <th>Capability</th>
-                  <th>Meagle 360</th>
-                  <th>greytHR</th>
-                </tr>
-              </thead>
-              <tbody>
-                {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.capability} className={row.capability === "Starting price" ? "pricing-compare-highlight" : ""}>
-                    <td data-label="Capability">{row.capability}</td>
-                    <td data-label="Meagle 360">{row.meagle}</td>
-                    <td data-label="greytHR">{row.greythr}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p style={{ fontSize: 14, color: "var(--text-3)", marginTop: 16, textAlign: "center" }}>
-            greytHR figures are drawn from greytHR&apos;s own published pricing pages as of
-            August 2026 — verify current details on{" "}
-            <a href="https://www.greythr.com" target="_blank" rel="noopener noreferrer">greythr.com</a>{" "}
-            before making a decision, since SaaS pricing changes.
-          </p>
-        </div>
-      </section>
-
-      <section className="section" style={{ padding: "48px 0" }}>
-        <div className="container" style={{ maxWidth: 760 }}>
-          <h2 style={{ textAlign: "center", marginBottom: 24 }}>Who Meagle 360 is the right choice for</h2>
-          <ul className="check-list" style={{ maxWidth: 560, margin: "0 auto" }}>
-            <li>
-              <div className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M20 6L9 17l-5-5" /></svg></div>
-              Teams past greytHR&apos;s free-tier headcount that don&apos;t want a 50-employee billing floor
-            </li>
-            <li>
-              <div className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M20 6L9 17l-5-5" /></svg></div>
-              Companies that need real shift and roster management, not just attendance and payroll
-            </li>
-            <li>
-              <div className="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M20 6L9 17l-5-5" /></svg></div>
-              Teams that want every module included at one flat price, not gated by plan tier
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="section section-alt" style={{ padding: "48px 0" }}>
-        <div className="container" style={{ maxWidth: 760 }}>
-          <h2 style={{ textAlign: "center", marginBottom: 32 }}>Frequently asked questions</h2>
-          <FaqAccordion items={FAQS} />
-        </div>
-      </section>
-
-      <section className="section" style={{ padding: "48px 0" }}>
-        <div className="container" style={{ maxWidth: 760, textAlign: "center" }}>
-          <h2 style={{ marginBottom: 24 }}>Related reading</h2>
-          <ul className="feature-related-links">
-            <li><a href="/alternatives/keka-alternative">Keka Alternative →</a></li>
-            <li><a href="/blog/best-hrms-software-india-2026">Best HRMS software in India: an honest comparison →</a></li>
-            <li><a href="/pricing">See full pricing →</a></li>
-            <li><a href="/features/payroll-software">Payroll Software →</a></li>
-            <li><a href="/features/leave-management-software">Leave Management Software →</a></li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="section" style={{ textAlign: "center", padding: "48px 0" }}>
-        <div className="container">
-          <h2 style={{ marginBottom: 24 }}>See it running on your own data</h2>
-          <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-            <a href="/demo" className="btn btn-primary">
-              Book a 15-min demo
-            </a>
-            <a href="/pricing" className="btn btn-outline">
-              See pricing
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-    </SiteChrome>
+    <AlternativeView
+      path={PATH}
+      breadcrumbName="greytHR Alternative"
+      h1="greytHR Alternatives in India: Compare Price, Add-ons and Fit"
+      intro="greytHR publishes its prices, so you can compare exactly. Here is what it costs by team size, and when a flat per-user HRMS wins."
+      lastChecked="greytHR prices last checked 29 November 2026 on greytHR's own pricing page."
+      reasonsTitle="Why teams compare greytHR with alternatives"
+      reasons={[
+        "The base fee covers 50 employees whatever your headcount, so a 20-person team pays for 50.",
+        "Each extra employee past 50 costs ₹45 on Essential and ₹85 on Growth, and the total grows with headcount.",
+        "Performance, timesheets, expenses and recruiting are add-ons on most plans, so the bill depends on which you switch on.",
+        "Premium is priced on request, so teams that need it cannot see the price up front.",
+      ]}
+      compareTitle="Meagle 360 vs greytHR, side by side"
+      compareIntro="Both vendors publish prices. greytHR charges a base fee, per-employee charges and add-ons. Meagle 360 charges per user."
+      compare={{
+        head: ["", "Meagle 360", "greytHR"],
+        rows: [
+          ["Starting price", "₹149 per user per month, flat", "₹2,495 a month (Essential) or ₹4,495 (Growth)"],
+          ["Employees included", "Pay for the users you have", "Up to 50 in the base price"],
+          ["Each extra employee", "₹149", "₹45 (Essential) or ₹85 (Growth)"],
+          ["Setup fee", "₹0", "None published"],
+          ["Modules in the price", "Attendance, leave, payroll, shifts, expenses, self-service", "Payroll, leave and self-service; others are add-ons"],
+          ["Free trial", "14 days, no credit card", "7 days"],
+        ],
+        note: "greytHR figures are from greytHR's own pricing page, checked 29 November 2026. GST treatment is not stated on that page; Meagle 360's price is before 18% GST.",
+      }}
+      costTitle="What it costs by team size"
+      costIntro="Monthly cost before GST and before add-ons, using greytHR's published base prices and per-employee charges."
+      cost={{
+        head: ["Employees", "greytHR Essential", "greytHR Growth", "Meagle 360"],
+        rows: SIZES.map((n) => [String(n), rupee(essential(n)), rupee(growth(n)), rupee(n * MEAGLE)]),
+        note: "Add-ons are extra on greytHR. Meagle 360 includes every module in the one price.",
+      }}
+      verdict={[
+        "Meagle 360 costs less up to 16 employees, because you pay only for the people you have. From 17 employees, greytHR Essential is cheaper if payroll, leave and self-service are all you need.",
+        "The gap closes once you add modules. Count the add-ons you would actually switch on before you compare totals.",
+      ]}
+      vendorFitTitle="Who greytHR is the right choice for"
+      vendorFit="greytHR suits teams of 17 or more that mainly need payroll, leave and self-service at the lowest published price, and want a long-established payroll product. Its Premium plan covers performance and timesheets without add-ons."
+      meagleFit={[
+        "Teams of up to 16 employees, who pay less per month",
+        "Companies that want attendance, shifts, expenses and payroll in one price, with no add-ons to track",
+        "Businesses that want one flat per-user price that does not change as headcount grows",
+        "Teams happy to use the product in a browser, on desktop or phone, with no native app",
+      ]}
+      faqs={FAQS}
+      related={[
+        { href: "/blog/greythr-pricing-india-2026", label: "greytHR pricing in India: plans, add-ons and real cost" },
+        { href: "/blog/keka-vs-greythr-vs-meagle-360", label: "Keka vs greytHR vs Meagle 360" },
+        { href: "/alternatives/keka-alternative", label: "Keka alternatives" },
+        { href: "/pricing", label: "Meagle 360 pricing" },
+        { href: "/features/payroll-software", label: "Payroll software" },
+        { href: "/blog/hrms-cost-for-50-employees-india", label: "HRMS cost for 50 employees in India" },
+      ]}
+    />
   );
 }
