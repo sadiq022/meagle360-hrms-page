@@ -74,7 +74,10 @@ export default function TermsPage() {
                 the time of purchase, currently a flat ₹149 per user per month
                 unless otherwise agreed in writing. Fees are billed in advance
                 and are non-refundable except as required by law or as
-                explicitly stated in a separate written agreement.
+                explicitly stated in a separate written agreement. See our{" "}
+                <a href="/refund-policy">Refund Policy</a> and{" "}
+                <a href="/cancellation-policy">Cancellation Policy</a> for
+                details.
               </p>
 
               <h2>4. Acceptable Use</h2>
